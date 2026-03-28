@@ -1,0 +1,15 @@
+# render.yaml
+# This is a configuration file for deploying a Flutter web application to Render.
+
+services:
+  - type: web
+    name: my-flutter-app
+    env: flutter
+    plan: starter
+    buildCommand: "flutter build web"
+    startCommand: "serve build/web"
+    staticPublishPath: build/web
+    autoDeploy: true
+    envVars:
+      - key: FLUTTER_WEB
+        value: true
